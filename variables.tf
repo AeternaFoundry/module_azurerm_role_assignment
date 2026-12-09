@@ -14,6 +14,11 @@ Optional:
     - role_definition_id
     - role_definition_name
     - skip_service_principal_aad_check
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +33,12 @@ EOT
     role_definition_id                     = optional(string)
     role_definition_name                   = optional(string)
     skip_service_principal_aad_check       = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
