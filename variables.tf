@@ -62,7 +62,15 @@ EOT
         v.principal_type == null || (contains(["User", "Group", "ServicePrincipal"], v.principal_type))
       )
     ])
-    error_message = "must be one of: User, Group, ServicePrincipal"
+    error_message = "must be one of: \"User\", \"Group\", \"ServicePrincipal\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.role_assignments : (
+        v.delegated_managed_identity_resource_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.delegated_managed_identity_resource_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -86,8 +94,8 @@ EOT
         v.condition_version == null || (contains(["1.0", "2.0"], v.condition_version))
       )
     ])
-    error_message = "must be one of: 1.0, 2.0"
+    error_message = "must be one of: \"1.0\", \"2.0\""
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
